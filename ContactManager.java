@@ -1,0 +1,26 @@
+import java.util.*;
+class ContactManager {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<String> contacts = new ArrayList<>();
+        int n = Integer.parseInt(sc.nextLine());
+        for (int i = 0; i < n; i++)
+            contacts.add(sc.nextLine());
+        String search = sc.nextLine();
+        String oldName = sc.nextLine();
+        String newName = sc.nextLine();
+        String delete = sc.nextLine();
+        if (contacts.contains(search))
+            System.out.println("Contact Found: " + search);
+        else
+            System.out.println("Contact Not Found: " + search);
+        int index = contacts.indexOf(oldName);
+        if (index != -1) {
+            contacts.set(index, newName);
+            System.out.println("Contact Updated Successfully");
+        }
+        if (contacts.remove(delete))
+            System.out.println("Contact Deleted Successfully");
+        System.out.println("Final Contacts: " + contacts);
+    }
+}
