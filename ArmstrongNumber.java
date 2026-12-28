@@ -1,16 +1,16 @@
 import java.util.Scanner;
-class ArmstrongNumber {
-    static boolean isArmstrong(int number) {
+class ArmstrongNumber{
+    static boolean isArmstrong(int number){
         int temp = number;
         int count = 0;
         long sum = 0;
         int n = number;
-        do {
+        do{
             count++;
             n = n / 10;
         } while (n != 0);
         n = number;
-        do {
+        do{
             int digit = n % 10;
             long power = 1;
             for (int i = 1; i <= count; i++)
@@ -18,10 +18,9 @@ class ArmstrongNumber {
             sum += power;
             n = n / 10;
         } while (n != 0);
-
         return sum == temp;
     }
-    public static void main(String[] args) {
+    public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
         int number = sc.nextInt();
         if (isArmstrong(number))
